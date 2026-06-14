@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice-Controlled Task Management</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1><i class="fa-solid fa-microphone-lines"></i> VoiceTasker</h1>
+            <p>Modern Task Management System</p>
+        </header>
+
+        <section class="dashboard">
+            <div class="stat-card">
+                <h3>Total Tasks</h3>
+                <p id="total-tasks">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Completed</h3>
+                <p id="completed-tasks">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Pending</h3>
+                <p id="pending-tasks">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Progress</h3>
+                <p id="progress-percentage">0%</p>
+            </div>
+        </section>
+
+        <section class="task-input-section">
+            <form id="task-form">
+                <div class="input-group">
+                    <button type="button" id="mic-btn" class="mic-btn" title="Click to speak your task">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+                    <input type="text" id="task-input" placeholder="What needs to be done?" required autocomplete="off">
+                </div>
+                <div class="actions-group">
+                    <div class="datetime-wrapper">
+                        <i class="fa-regular fa-clock"></i>
+                        <input type="datetime-local" id="reminder-input" title="Set a reminder">
+                    </div>
+                    <button type="submit" class="add-btn"><i class="fa-solid fa-plus"></i> Add Task</button>
+                </div>
+            </form>
+            <div id="speech-status" class="speech-status hidden">Listening...</div>
+        </section>
+
+        <section class="controls">
+            <div class="search-box">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" id="search-input" placeholder="Search tasks...">
+            </div>
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="pending">Pending</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+        </section>
+
+        <section class="task-list-section">
+            <ul id="task-list" class="task-list">
+                <!-- Tasks will be injected here via JavaScript -->
+            </ul>
+        </section>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
